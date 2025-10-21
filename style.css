@@ -1,0 +1,151 @@
+/* === 1. RESET & FONDASI === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* === 2. GAMBAR RESPONSIf (FLUID IMAGE) === */
+/* Aturan Emas: Berlaku untuk SEMUA gambar */
+img, picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* === 3. TIPOGRAFI RESPONSIf === */
+h1 {
+  font-family: 'Merriweather', serif;
+  text-align: center;
+  /* TIPOGRAFI FLUID (CLAMP):
+    - Paling kecil: 2.25rem (36px)
+    - Paling besar: 4rem (64px)
+    - Ideal: 8vw (8% dari lebar layar)
+  */
+  font-size: clamp(2.25rem, 8vw, 4rem);
+}
+
+h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.5rem; /* 24px */
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 1rem; /* 16px */
+  margin-bottom: 1.25rem;
+}
+
+/* === 4. SPASI & LAYOUT RESPONSIf === */
+
+/* Kontainer Utama */
+.container {
+  max-width: 1200px;
+  margin: 0 auto; /* Pusatkan di layar besar */
+  
+  /* SPASI FLUID (CLAMP) UNTUK PADDING:
+    - Paling kecil: 1.5rem (24px)
+    - Paling besar: 3rem (48px)
+    - Ideal: 5vw (5% dari lebar layar)
+  */
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+/* --- (STRATEGI MOBILE-FIRST) --- */
+
+/* Grid Kartu (Default di Mobile) */
+.card-grid {
+  display: grid;
+  /* 1 kolom di mobile */
+  grid-template-columns: 1fr;
+  /* Spasi antar kartu */
+  gap: 2rem;
+}
+
+/* Styling Kartu */
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden; /* Agar gambar mengikuti border-radius */
+  display: flex;
+  flex-direction: column; /* Konten di bawah gambar */
+}
+
+.card img {
+  width: 100%;
+  object-fit: cover;
+  /* Di mobile, gambar punya rasio 4:5 (portrait) */
+  aspect-ratio: 4 / 5;
+}
+
+.card-content {
+  padding: 1.5rem;
+  flex-grow: 1; /* Pastikan konten mengisi sisa ruang */
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content p {
+  flex-grow: 1; /* Dorong tombol ke bawah */
+}
+
+.button {
+  display: inline-block;
+  background-color: #6c5b7b;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #355c7d;
+}
+
+/* === 5. MEDIA QUERIES (ADAPTASI) === */
+
+/* --- Tablet (768px ke atas) --- */
+@media (min-width: 768px) {
+  .card-grid {
+    /* LAYOUT: Berubah jadi 2 kolom */
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .card img {
+    /* GAMBAR: Berubah rasio jadi 1:1 (persegi) */
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* --- Desktop (1024px ke atas) --- */
+@media (min-width: 1024px) {
+  .card-grid {
+    /* LAYOUT: Berubah jadi 3 kolom */
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  
+  .card img {
+     /* GAMBAR: Berubah rasio jadi 16:9 (landscape) */
+    aspect-ratio: 16 / 9;
+  }
+
+  .card-content {
+    /* SPASI: Padding internal lebih besar di desktop */
+    padding: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem; /* FONT: Sedikit lebih besar di desktop */
+  }
+}
