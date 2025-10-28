@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Koding - Kirim Resep Anda</title>
+    <link rel="stylesheet" href="style-praktikum.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1>🍳 Dapur Koding</h1>
+            <p>Bagikan resep favoritmu dengan komunitas</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="content-wrapper">
+            
+            <!-- BAGIAN FORM INPUT -->
+            <section class="form-section">
+                <h2>📝 Form Pengiriman Resep</h2>
+                
+                <form id="recipe-form">
+                    
+                    <!-- Nama Resep -->
+                    <div class="form-group">
+                        <label for="recipe-name">Nama Resep</label>
+                        <input 
+                            type="text" 
+                            id="recipe-name" 
+                            name="recipe-name" 
+                            placeholder="Contoh: Nasi Goreng Spesial"
+                            required>
+                    </div>
+
+                    <!-- Waktu Persiapan -->
+                    <div class="form-group">
+                        <label for="prep-time">Waktu Persiapan (menit)</label>
+                        <input 
+                            type="number" 
+                            id="prep-time" 
+                            name="prep-time" 
+                            min="1" 
+                            max="300"
+                            placeholder="30"
+                            required>
+                    </div>
+
+                    <!-- Tingkat Kesulitan -->
+                    <div class="form-group">
+                        <label for="difficulty">Tingkat Kesulitan</label>
+                        <input 
+                            type="range" 
+                            id="difficulty" 
+                            name="difficulty" 
+                            min="1" 
+                            max="5" 
+                            value="3"
+                            step="1">
+                        <div class="difficulty-labels">
+                            <span>Mudah</span>
+                            <span>Sedang</span>
+                            <span>Sulit</span>
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <div class="form-group">
+                        <label for="description">Deskripsi Resep</label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            rows="5"
+                            placeholder="Ceritakan tentang resep Anda..."
+                            required></textarea>
+                    </div>
+
+                    <!-- Bahan-bahan -->
+                    <div class="form-group">
+                        <label for="ingredients">Bahan-bahan (pisahkan dengan enter)</label>
+                        <textarea 
+                            id="ingredients" 
+                            name="ingredients" 
+                            rows="5"
+                            placeholder="- 2 butir telur&#10;- 200g nasi putih&#10;- 1 sdm kecap manis"
+                            required></textarea>
+                    </div>
+
+                    <!-- Tombol Submit -->
+                    <button type="submit" class="btn-submit">Kirim Resep 🚀</button>
+                    
+                </form>
+            </section>
+
+            <!-- BAGIAN PRATINJAU -->
+            <aside class="preview-section">
+                <h2>👁️ Pratinjau Resep</h2>
+                
+                <article class="recipe-preview">
+                    
+                    <!-- Gambar Placeholder -->
+                    <div class="preview-image">
+                        <img src="https://placehold.co/600x400/6c5b7b/white?text=Foto+Resep+Anda" alt="Preview resep">
+                    </div>
+
+                    <!-- Konten Pratinjau -->
+                    <div class="preview-content">
+                        
+                        <h1 id="preview-title">Judul Resep Akan Muncul Di Sini</h1>
+                        
+                        <!-- Metadata -->
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <strong>⏱️ Waktu:</strong>
+                                <time id="preview-time">-- menit</time>
+                            </div>
+                            <div class="meta-item">
+                                <strong>📊 Tingkat Kesulitan:</strong>
+                                <meter 
+                                    id="preview-difficulty" 
+                                    min="1" 
+                                    max="5" 
+                                    value="3"
+                                    low="2"
+                                    high="4"
+                                    optimum="3">
+                                </meter>
+                                <span id="preview-difficulty-text">Sedang</span>
+                            </div>
+                        </div>
+
+                        <!-- Deskripsi -->
+                        <div class="preview-description">
+                            <h3>Deskripsi</h3>
+                            <p id="preview-desc">Deskripsi resep Anda akan muncul di sini...</p>
+                        </div>
+
+                        <!-- Bahan-bahan -->
+                        <div class="preview-ingredients">
+                            <h3>Bahan-bahan</h3>
+                            <ul id="preview-ingredients-list">
+                                <li>Bahan-bahan akan muncul di sini...</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                    
+                </article>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

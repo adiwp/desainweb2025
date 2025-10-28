@@ -3,7 +3,6 @@
 **Topik:** Membuat Website yang Responsif di Semua Perangkat  
 **Untuk:** Mahasiswa yang Belajar HTML5 dan CSS3  
 **Tanggal:** Oktober 2025
-
 ---
 
 ## 📚 Daftar Isi
