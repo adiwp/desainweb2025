@@ -1,4 +1,4 @@
-# 📘 Pertemuan 9: Praktikum - Menghidupkan Halaman dengan JavaScript & Event Handling
+# 📘 Pertemuan 4: Praktikum - Menghidupkan Halaman dengan JavaScript & Event Handling
 
 **Fokus:** Mengaplikasikan teori JavaScript & DOM dari Pertemuan 8  
 **Proyek:** Membuat pratinjau resep yang interaktif secara real-time  
@@ -415,7 +415,7 @@ inputBahanBahan.addEventListener('input', function() {
 
 ---
 
-## 📅 Minggu Depan: Pertemuan 10
+## 📅 Minggu Depan: Pertemuan 5
 
 **Topik:** Asynchronous JavaScript & AJAX  
 **Yang Akan Dipelajari:**
